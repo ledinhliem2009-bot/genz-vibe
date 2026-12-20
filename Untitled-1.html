@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenZ Vibe - Sống chất từng khoảnh khắc</title>
+    <style>
+        :root {
+            --bg-cream: #FFFBF5;
+            --ink-black: #18181B;
+            --accent-orange: #FF5A36;
+            --accent-lime: #B8F338;
+            --accent-blue: #38BDF8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.65;
+            margin: 0;
+            padding: 24px 20px 100px;
+            background-color: #FAF6F0;
+            color: var(--ink-black);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Header & Nav gốc */
+        .header-wrap {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .main-logo {
+            display: inline-block;
+            padding: 12px 26px;
+            background: var(--bg-cream);
+            color: var(--ink-black);
+            border: 2.5px solid var(--ink-black);
+            border-radius: 16px;
+            box-shadow: 5px 5px 0 var(--accent-orange);
+            font-size: 22px;
+            margin: 0;
+        }
+
+        nav.top-nav {
+            position: sticky;
+            top: 14px;
+            z-index: 100;
+            max-width: 680px;
+            margin: 18px auto 32px;
+            padding: 10px 22px;
+            background: var(--bg-cream);
+            border: 2.5px solid var(--ink-black);
+            border-radius: 999px;
+            box-shadow: 5px 5px 0 var(--ink-black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        nav.top-nav a {
+            text-decoration: none;
+            transition: transform 0.15s;
+        }
+
+        nav.top-nav a:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Định dạng chung */
+        section {
+            background: var(--bg-cream);
+            border: 2.5px solid var(--ink-black);
+            border-radius: 20px;
+            box-shadow: 6px 6px 0 var(--ink-black);
+            padding: 32px 28px;
+            margin-bottom: 36px;
+            scroll-margin-top: 85px; /* Tránh bị thanh nav che khi bấm nhảy mục */
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent-lime);
+            border: 2px solid var(--ink-black);
+            border-radius: 999px;
+            padding: 4px 14px;
+            font-weight: 800;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        section h2 {
+            margin: 6px 0 18px;
+            font-size: 26px;
+            line-height: 1.3;
+            color: var(--ink-black);
+        }
+
+        /* 1. */
+        #gioi-thieu {
+            background: linear-gradient(135deg, #FFFBF5 70%, #FFE8DF 100%);
+            border-left: 8px solid var(--accent-orange);
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            margin: 0;
+        }
+
+        /* 2. */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #FFFFFF;
+            border: 2px solid var(--ink-black);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 4px 4px 0 var(--accent-orange);
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--accent-orange);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .reality-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .reality-list li {
+            background: #FFFFFF;
+            border: 2px solid var(--ink-black);
+            border-radius: 12px;
+            padding: 14px 16px;
+        }
+
+        /* 3. */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #FFFFFF;
+            border: 2px solid var(--ink-black);
+        }
+
+        th, td {
+            border: 2px solid var(--ink-black);
+            padding: 14px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--ink-black);
+            color: #FFFFFF;
+            font-size: 15px;
+        }
+
+        th.pos-col {
+            background: var(--accent-lime);
+            color: var(--ink-black);
+        }
+
+        th.neg-col {
+            background: var(--accent-orange);
+            color: #FFFFFF;
+        }
+
+        /* 4. */
+        .cause-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .cause-card {
+            background: #FFFFFF;
+            border: 2px solid var(--ink-black);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 4px 4px 0 var(--ink-black);
+        }
+
+        .cause-card h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+            color: var(--accent-orange);
+        }
+
+        .example-tag {
+            display: block;
+            margin-top: 8px;
+            padding: 8px 10px;
+            background: #F4F4F5;
+            border-left: 3px solid var(--ink-black);
+            font-size: 14px;
+        }
+
+        /* 5. */
+        .solution-list {
+            counter-reset: step-counter;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .solution-list li {
+            counter-increment: step-counter;
+            background: #FFFFFF;
+            border: 2px solid var(--ink-black);
+            border-radius: 12px;
+            padding: 14px 16px 14px 52px;
+            position: relative;
+        }
+
+        .solution-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            background: var(--accent-lime);
+            border: 2px solid var(--ink-black);
+            border-radius: 50%;
+            font-weight: 900;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 6. */
+        #goc-suy-ngam {
+            background: #18181B;
+            color: #FFFBF5;
+            box-shadow: 6px 6px 0 var(--accent-orange);
+        }
+
+        #goc-suy-ngam h2 {
+            color: var(--accent-lime);
+        }
+
+        .final-quote {
+            margin-top: 20px;
+            padding: 16px 20px;
+            background: var(--accent-orange);
+            color: #FFFFFF;
+            border: 2px solid #FFFBF5;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        /* SITEMAP */
+        .sitemap-box {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            z-index: 999;
+            width: 200px;
+            background: var(--bg-cream);
+            border: 2.5px solid var(--ink-black);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0 var(--ink-black);
+            padding: 10px 12px;
+            font-size: 11px;
+        }
+
+        .sitemap-title {
+            font-weight: 900;
+            font-size: 13px;
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+            border-bottom: 2px solid var(--ink-black);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--accent-orange);
+        }
+
+        .sitemap-links {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sitemap-links a {
+            text-decoration: none;
+            color: var(--ink-black);
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background 0.15s, transform 0.15s;
+        }
+
+        .sitemap-links a:hover {
+            background: var(--accent-lime);
+            transform: translateX(3px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 700;
+            color: #52525B;
+        }
+        .visual-bridge {
+    margin: 40px auto;
+    perspective: 1000px;
+}
+
+.cyber-frame {
+    position: relative;
+    background: var(--bg-cream);
+    border: 3px solid var(--ink-black);
+    border-radius: 22px;
+    box-shadow: 8px 8px 0 var(--ink-black);
+    overflow: hidden;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+/* Hiệu ứng nhấc & nghiêng nhẹ khi rê chuột */
+.cyber-frame:hover {
+    transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
+    box-shadow: 12px 12px 0 var(--accent-orange);
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 360px;
+    overflow: hidden;
+    border-bottom: 3px solid var(--ink-black);
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.05) saturate(1.1);
+    transition: transform 0.6s ease, filter 0.4s ease;
+}
+
+/* Zoom nhẹ ảnh khi hover */
+.cyber-frame:hover .image-container img {
+    transform: scale(1.07);
+    filter: contrast(1.12) saturate(1.25);
+}
+
+/* Vệt sáng Holo quét qua ảnh */
+.image-container::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+    );
+    transform: skewX(-25deg);
+    transition: left 0.75s ease;
+    pointer-events: none;
+}
+
+/* === BIỂU MẪU CHIA SẺ GÓC SUY NGẪM === */
+#chia-se-suy-ngam {
+    background: var(--bg-cream);
+    border: 2.5px solid var(--ink-black);
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 var(--accent-orange);
+    padding: 32px 28px;
+    margin-bottom: 36px;
+    scroll-margin-top: 85px;
+}
+
+.reflection-form {
+    display: grid;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--ink-black);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: #FFFFFF;
+    color: var(--ink-black);
+    border: 2px solid var(--ink-black);
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    box-shadow: 4px 4px 0 var(--accent-lime);
+    transform: translate(-1px, -1px);
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.btn-submit-reflection {
+    justify-self: start;
+    padding: 12px 24px;
+    background: var(--accent-lime);
+    color: var(--ink-black);
+    border: 2.5px solid var(--ink-black);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--ink-black);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-submit-reflection:hover {
+    background: var(--accent-orange);
+    color: #FFFFFF;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--ink-black);
+}
+
+/* === HỘP CẢNH BÁO DẤU X LỚN + MÃ QR Ở DƯỚI (MẶC ĐỊNH ẨN) === */
+.silver-gate-box {
+    display: none;
+    margin-top: 10px;
+    padding: 24px 20px;
+    background: #FFF1EE;
+    border: 2.5px solid var(--ink-black);
+    border-radius: 16px;
+    box-shadow: 6px 6px 0 #EF4444;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+}
+
+.silver-gate-box.show {
+    display: flex;
+    animation: popShake 0.35s ease;
+}
+
+@keyframes popShake {
+    0% { transform: scale(0.95); opacity: 0; }
+    50% { transform: translateX(-5px); opacity: 1; }
+    75% { transform: translateX(5px); }
+    100% { transform: translateX(0) scale(1); }
+}
+
+/* Dấu X lớn màu đỏ */
+.big-x-icon {
+    width: 68px;
+    height: 68px;
+    background: #EF4444;
+    color: #FFFFFF;
+    border: 3px solid var(--ink-black);
+    border-radius: 50%;
+    box-shadow: 4px 4px 0 var(--ink-black);
+    font-size: 38px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.gate-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 900;
+    color: #B91C1C;
+}
+
+.gate-desc {
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-black);
+}
+
+/* Khung mã QR to rõ phía dưới */
+.qr-card {
+    background: #FFFFFF;
+    border: 2.5px solid var(--ink-black);
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 var(--ink-black);
+    padding: 14px;
+    width: min(500px, 100%);
+}
+
+.qr-card img {
+    display: block;
+    width: 400px;
+    height: 400px;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0 auto 10px;
+    background: #FFFFFF;
+    border-radius: 8px;
+}
+
+.qr-card small {
+    display: inline-block;
+    font-weight: 900;
+    font-size: 12px;
+    color: var(--ink-black);
+    background: var(--accent-lime);
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 2px solid var(--ink-black);
+}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Thanh điều hướng -->
+        <div class="header-wrap" id="trang-chu">
+            <h1 class="main-logo">
+                ⚡ <span style="color:#FF5A36;font-weight:900;">GenZ-Vibe</span> — KHI NGƯỜI TRẺ CHỌN <mark style="background:#B8F338;padding:0 6px;border-radius:4px;">"SỐNG SÂU"</mark> GIỮA THẾ GIỚI VỘI VÀNG ✦
+            </h1>
+        </div>
+
+        <nav class="top-nav">
+            <a href="#trang-chu" style="color:#FF5A36;">⚡ Trang chủ</a>
+            <a href="html\comment.html" style="color:#18181B;">💬 Comment về trang chủ</a>
+            <a href="html\inf.html" style="color:#18181B;">✦ Về chúng tôi</a>
+        </nav>
+
+        <!-- 1. -->
+        <section id="gioi-thieu">
+            <span class="badge">01 • Giới thiệu</span>
+            <h2>Lối sống giới trẻ hiện nay: Bản lĩnh vươn xa hay áp lực vô hình?</h2>
+            <p class="hero-desc">
+                Lớn lên trong kỷ nguyên số, người trẻ Việt Nam đứng trước vô vàn cơ hội bứt phá nhưng cũng đối mặt với nhiều áp lực mới. Trang web này khắc họa góc nhìn thực tế về hai mặt tích cực – tiêu cực trong lối sống Gen Z, giúp bạn tìm thấy điểm cân bằng cho riêng mình.
+            </p>
+        </section>
+        <!-- Hình minh họa -->
+        <div class="visual-bridge">
+            <div class="cyber-frame">
+                <div class="image-container">
+                    <img src="Gemini_Generated_Image_7645300861786bdd.png" 
+                         alt="Giới trẻ Việt Nam trong kỷ nguyên số">
+                </div>
+            </div>
+        </div>
+
+        <!-- 2.  -->
+        <section id="thuc-trang">
+            <span class="badge">02 • Thực trạng</span>
+            <h3>3 con số đáng suy ngẫm & Thực tế đời sống</h3>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">51% & 17%</span>
+                    Người trẻ (18–29 tuổi) lướt mạng xã hội hơn <strong>3 giờ/ngày</strong> (Q&Me); gần <strong>17%</strong> dùng trên <strong>8 giờ/ngày</strong> (Viện Nghiên cứu Thanh niên).
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">~29%</span>
+                    Thanh thiếu niên Việt Nam có dấu hiệu <strong>lo âu, trầm cảm</strong> (Bộ Y tế).
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">11,2%</span>
+                    Thanh niên rơi vào giai đoạn chuyển tiếp <strong>chưa có việc làm hoặc chưa tham gia đào tạo</strong> (Cục Thống kê).
+                </div>
+            </div>
+
+            <ul class="reality-list">
+                <li><strong> Nghiện video ngắn & thức khuya:</strong> TikTok, Reels chiếm phần lớn thời gian rảnh, làm giảm khả năng tập trung sâu.</li>
+                <li><strong> Áp lực đồng trang lứa (Peer Pressure):</strong> Dễ rơi vào trạng thái tự ti, "burnout" (kiệt sức) khi so sánh bản thân với những thành công hào nhoáng trên mạng.</li>
+                <li><strong> Phân hóa rõ rệt:</strong> Một nhóm chủ động học AI, ngoại ngữ, làm freelancer từ sớm; nhóm khác lại mông lung, thiếu kỹ năng thực tế khi rời giảng đường.</li>
+                <li><strong> Hai cực tiêu dùng:</strong> Bên cạnh trào lưu "sống xanh – tối giản" là xu hướng "phông bạt", chốt đơn theo livestream vượt quá khả năng tài chính.</li>
+            </ul>
+        </section>
+        <div class="visual-bridge">
+            <div class="cyber-frame">
+                <div class="image-container">
+                    <img src="Gemini_Generated_Image_797711bdacad2bb4.png" 
+                         alt="thực trạng đời sống Gen Z Việt Nam">
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. TÍCH CỰC & TIÊU CỰC (Comparison Section) -->
+        <section id="tich-cuc-tieu-cuc">
+            <span class="badge">03 • Góc nhìn đa chiều</span>
+            <h2>Tích cực & Tiêu cực trong lối sống Gen Z</h2>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 20%;">Khía cạnh</th>
+                            <th class="pos-col" style="width: 40%;">✦ Mặt tích cực</th>
+                            <th class="neg-col" style="width: 40%;">✕ Mặt tiêu cực</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Học tập & Tư duy</strong></td>
+                            <td>Nhạy bén công nghệ, chủ động khai thác AI và tri thức mở để tự nâng cấp bản thân.</td>
+                            <td>Quen tiếp nhận thông tin nhanh, ngại đọc sâu, dễ trì hoãn mục tiêu dài hạn.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Xã hội & Kết nối</strong></td>
+                            <td>Cởi mở, tích cực tham gia các hoạt động bảo vệ môi trường, thiện nguyện và cộng đồng.</td>
+                            <td>Lệ thuộc màn hình, giao tiếp trực tiếp hạn chế, dễ bị dẫn dắt bởi tin giả.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phong cách sống</strong></td>
+                            <td>Tự tin thể hiện cá tính, dám thử nghiệm nghề mới và sớm tự lập tài chính.</td>
+                            <td>Chạy theo trào lưu, dễ rơi vào bẫy tiêu dùng quá mức và so sánh bản thân.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sức khỏe</strong></td>
+                            <td>Chú trọng tập luyện thể thao, ăn uống lành mạnh và cởi mở chăm sóc tâm lý.</td>
+                            <td>Thức đêm, lười vận động, gia tăng bệnh về mắt, cột sống và rối loạn lo âu.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <!-- Hình minh họa -->
+        <div class="visual-bridge">
+            <div class="cyber-frame">
+                <div class="image-container">
+                    <img src="Gemini_Generated_Image_9b731a663f636d87.png" 
+                         alt="Giới trẻ Việt Nam trong kỷ nguyên số">
+                </div>
+            </div>
+        </div>
+        <!-- Hình minh họa -->
+        <div class="visual-bridge">
+            <div class="cyber-frame">
+                <div class="image-container">
+                    <img src="Gemini_Generated_Image_969a9ff5ee2d8bba.png" 
+                         alt="Giới trẻ Việt Nam trong kỷ nguyên số">
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. -->
+        <section id="nguyen-nhan">
+            <span class="badge">04 • Nguyên nhân</span>
+            <h2>Điều gì tạo nên những áp lực & thói quen ấy?</h2>
+
+            <div class="cause-grid">
+                <div class="cause-card">
+                    <h3>1. Sự phát triển nhanh của công nghệ & Internet</h3>
+                    <p>Các nền tảng số thiết kế thuật toán giữ chân người dùng liên tục.</p>
+                    <span class="example-tag"><strong>Ví dụ:</strong> Nhiều bạn trẻ dành hàng giờ sử dụng TikTok, Facebook, Instagram, dần hình thành thói quen phụ thuộc vào điện thoại.</span>
+                </div>
+
+                <div class="cause-card">
+                    <h3>2. Ảnh hưởng từ bạn bè, người nổi tiếng & MXH</h3>
+                    <p>Hiệu ứng đám đông và văn hóa khoe thành tích tạo ra chuẩn mực ảo.</p>
+                    <span class="example-tag"><strong>Ví dụ:</strong> Một số bạn bắt chước cách ăn mặc, tiêu tiền hoặc hành vi trên mạng mà không suy nghĩ về sự phù hợp.</span>
+                </div>
+
+                <div class="cause-card">
+                    <h3>3. Áp lực học tập và cuộc sống</h3>
+                    <p>Sự cạnh tranh ngày càng lớn trong môi trường học đường và việc làm.</p>
+                    <span class="example-tag"><strong>Ví dụ:</strong> Học sinh phải đối mặt với áp lực điểm số, thi cử và kỳ vọng từ gia đình, dễ rơi vào trạng thái căng thẳng.</span>
+                </div>
+            </div>
+        </section>
+        <!-- Hình minh họa -->
+        <div class="visual-bridge">
+            <div class="cyber-frame">
+                <div class="image-container">
+                    <img src="Gemini_Generated_Image_185a0a4157143080.png" 
+                         alt="Giới trẻ Việt Nam trong kỷ nguyên số">
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. -->
+        <section id="giai-phap">
+            <span class="badge">05 • Giải pháp</span>
+            <h2>5 bước xây dựng lối sống tích cực & cân bằng</h2>
+
+            <ol class="solution-list">
+                <li><strong>Sử dụng mạng xã hội hợp lý:</strong> Giới hạn thời gian sử dụng điện thoại, ưu tiên việc học và giao tiếp trực tiếp.</li>
+                <li><strong>Xây dựng mục tiêu:</strong> Lập kế hoạch học tập, xác định ngành nghề yêu thích và cố gắng thực hiện từng bước.</li>
+                <li><strong>Quan tâm gia đình, bạn bè:</strong> Dành thời gian trò chuyện, giúp đỡ cha mẹ và chia sẻ với những người xung quanh.</li>
+                <li><strong>Tham gia hoạt động xã hội:</strong> Tham gia tình nguyện, bảo vệ môi trường, quyên góp và giúp đỡ người khó khăn.</li>
+                <li><strong>Rèn luyện bản thân:</strong> Đọc sách, học ngoại ngữ, chơi thể thao và phát triển kỹ năng giao tiếp.</li>
+            </ol>
+        </section>
+        <!-- Hình minh họa -->
+        <div class="visual-bridge">
+            <div class="cyber-frame">
+                <div class="image-container">
+                    <img src="Gemini_Generated_Image_be85cae0b50b34d4.png" 
+                         alt="Giới trẻ Việt Nam trong kỷ nguyên số">
+                </div>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <section id="goc-suy-ngam">
+            <span class="badge" style="color:#18181B;">06 • Góc suy ngẫm</span>
+            <h2>Bạn muốn trở thành người trẻ như thế nào?</h2>
+            <p>Hãy thử tưởng tượng: Bạn có thể dành cả ngày để theo dõi cuộc sống của người khác trên mạng xã hội, nhưng lại quên mất việc xây dựng tương lai của chính mình.</p>
+            <p>Có những người trẻ luôn chạy theo xu hướng, quan tâm đến vẻ ngoài và sự công nhận của mọi người mà quên đi giá trị thật của bản thân.</p>
+            <p>Tuổi trẻ không chỉ được đo bằng những gì chúng ta sở hữu mà còn được thể hiện qua cách chúng ta sống, suy nghĩ và đối xử với mọi người.</p>
+            <p>Đừng để mạng xã hội quyết định giá trị của bản thân. Hãy sống có ước mơ, có trách nhiệm và không ngừng hoàn thiện chính mình.</p>
+
+            <div class="final-quote">
+                ✨"Tuổi trẻ chỉ đến một lần, hãy sống sao cho mỗi ngày đều có ý nghĩa!"
+            </div>
+        </section>
+
+        <footer>
+            <h6>Designer: Liem Le • GenZ-Vibe © 2026</h6>
+        </footer>
+    </div>
+
+    <!-- sitemap -->
+    <aside class="sitemap-box" aria-label="Sitemap điều hướng nhanh">
+        <div class="sitemap-title">
+            <span>🧭 SITEMAP</span>
+            <a href="#trang-chu" style="text-decoration:none;color:#18181B;font-size:11px;">↑ Đầu trang</a>
+        </div>
+        <div class="sitemap-links">
+            <a href="#gioi-thieu">1. Giới thiệu</a>
+            <a href="#thuc-trang">2. Thực trạng</a>
+            <a href="#tich-cuc-tieu-cuc">3. Tích cực & Tiêu cực</a>
+            <a href="#nguyen-nhan">4. Nguyên nhân</a>
+            <a href="#giai-phap">5. Giải pháp</a>
+            <a href="#goc-suy-ngam">6. Góc suy ngẫm</a>
+        </div>
+    </aside>
+    <!-- BIỂU MẪU -->
+<section id="chia-se-suy-ngam">
+    <span class="badge">04.5 • Cộng đồng GenZ-Vibe</span>
+    <h2>Gửi biểu mẫu chia sẻ góc suy ngẫm của bạn</h2>
+    <p>Sau khi đọc về thực trạng và nguyên nhân, bạn đang cảm thấy áp lực nào nhất hoặc đã tìm ra cách "sống sâu" nào cho riêng mình?</p>
+
+    <form class="reflection-form" id="reflectionForm">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="readerName">Tên hoặc biệt danh</label>
+                <input type="text" id="readerName" name="readerName" placeholder="Ví dụ: Minh Anh, ẩn danh..." required>
+            </div>
+            <div class="form-group">
+                <label for="reflectionTopic">Khía cạnh bạn muốn chia sẻ</label>
+                <select id="reflectionTopic" name="reflectionTopic">
+                    <option value="Mạng xã hội & FOMO">Mạng xã hội & FOMO</option>
+                    <option value="Áp lực học tập & thi cử">Áp lực học tập & thi cử</option>
+                    <option value="Định hướng & chuyển tiếp">Định hướng & chuyển tiếp</option>
+                    <option value="Cách mình cân bằng cuộc sống">Cách mình cân bằng cuộc sống</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="reflectionContent">Góc suy ngẫm của bạn</label>
+            <textarea id="reflectionContent" name="reflectionContent" placeholder="Viết vài dòng chia sẻ thật lòng của bạn..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit-reflection">✦ Gửi suy ngẫm</button>
+
+
+        <div class="silver-gate-box" id="silverGateBox" role="alert">
+            <div class="big-x-icon" aria-hidden="true">✕</div>
+            <div>
+                <p class="gate-title">Chỉ thành viên Bạc trở lên mới có thể gửi</p>
+                <p class="gate-desc">Quét mã QR bên dưới để nâng hạng Thành viên Bạc và mở khóa tính năng gửi suy ngẫm!</p>
+            </div>
+
+            <div class="qr-card">
+              
+                <img src="912769f586b505eb5ca4.jpg" alt="Mã QR nâng hạng Thành viên Bạc">
+                <small>QUÉT MÃ QR NÂNG HẠNG</small>
+            </div>
+        </div>
+    </form>
+</section>
+
+<script>
+    document.getElementById("reflectionForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const gateBox = document.getElementById("silverGateBox");
+        gateBox.classList.remove("show");
+        void gateBox.offsetWidth;
+        gateBox.classList.add("show");
+    });
+</script>
+</body>
+</html>

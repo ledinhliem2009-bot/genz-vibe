@@ -1,0 +1,545 @@
+<!DOCTYPE HTML>
+<HTML>
+    <HEAD>
+        <META CHARSET="utf-8">
+            <title>GenZ Vibe Song chat tung khoanh khac</title>
+            <style>
+                body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #FFFBF5;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .comment-section {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .comment-card {
+      flex: 1.2;
+      width: 100%;
+      background: #FFFFFF;
+      border: 2.5px solid #18181B;
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: 6px 6px 0 #18181B;
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      box-sizing: border-box;
+    }
+
+    .write-comment-card {
+      flex: 0.8;
+      width: 100%;
+      background: #FFFFFF;
+      border: 2.5px solid #18181B;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 6px 6px 0 #FF5A36;
+      box-sizing: border-box;
+      position: sticky;
+      top: 24px;
+    }
+
+    .write-comment-card h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #18181B;
+    }
+
+    .comment-input, .comment-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      background: #FFFBF5;
+      border: 2px solid #18181B;
+      border-radius: 12px;
+      font-family: sans-serif;
+      font-size: 14.5px;
+      color: #18181B;
+      outline: none;
+    }
+
+    .comment-input:focus, .comment-textarea:focus {
+      border-color: #FF5A36;
+      box-shadow: 3px 3px 0 #18181B;
+    }
+
+    .comment-textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .submit-comment-btn {
+      width: 100%;
+      padding: 11px 18px;
+      background: #B8F338;
+      border: 2.5px solid #18181B;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 15px;
+      color: #18181B;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 #18181B;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .submit-comment-btn:hover {
+      background: #FF5A36;
+      color: #FFFFFF;
+      transform: translate(-2px, -2px);
+    }
+
+    @media (max-width: 820px) {
+      .comment-section {
+        flex-direction: column;
+      }
+      .write-comment-card {
+        position: static;
+      }
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2.5px solid #18181B;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: #B8F338;
+    }
+
+    .comment-body {
+      flex: 1;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .user-name {
+      font-weight: 800;
+      font-size: 16px;
+      color: #18181B;
+    }
+
+    .user-badge {
+      background: #B8F338;
+      border: 1.5px solid #18181B;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .time-ago {
+      font-size: 12.5px;
+      color: #71717A;
+      margin-left: auto;
+    }
+
+    .comment-text {
+      margin: 0 0 14px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #27272A;
+    }
+
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: #FFFBF5;
+      border: 2px solid #18181B;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #18181B;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 #18181B;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .like-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .like-btn.liked {
+      background: #FF5A36;
+      color: #FFFFFF;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+    }
+    sitemap {
+      background-color: #fff3e0;
+      padding: 15px 20px;
+      border-radius: 10px;
+      position: sticky;
+      top: 10px;
+    }
+    .sitemap a {
+      margin-right: 15px;
+      text-decoration: none;
+      color: #e65100;
+      font-weight: bold;
+    }
+    .sitemap a:hover {
+      text-decoration: underline;
+    }
+    section {
+      padding: 60px 20px;
+      margin-top: 30px;
+      border-bottom: 1px solid #ddd;
+      min-height: 300px;
+    }
+    body{
+      margin: 0;
+      background: #FFFBF5;
+      font-family: sans-serif;
+      color: #18181B;
+    }
+    section {
+      padding: 60px 20px;
+      margin-top: 30px;
+      border-bottom: 1px solid #ddd;
+      min-height: 300px;
+    }
+    .spacer {
+      height: 65vh;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .scroll-photo-zone {
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .photo-card {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      height: 460px;
+      border-radius: 28px;
+      border: 3px solid #18181B;
+      box-shadow: 8px 8px 0 #FF5A36;
+      overflow: hidden;
+      background: #18181B;
+
+      transform: scale(0.84) rotate(-1.5deg);
+      opacity: 0.7;
+      transition: transform 0.15s ease-out, opacity 0.2s ease-out;
+      will-change: transform;
+    }
+    .photo-card img {
+      width: 100%;
+      height: 115%;
+      object-fit: cover;
+      display: block;
+      transform: translateY(-7%) scale(1.12);
+      transition: transform 0.15s ease-out;
+      will-change: transform;
+    }
+    .photo-caption {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      background: #B8F338;
+      color: #18181B;
+      border: 2px solid #18181B;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 3px 3px 0 #18181B;
+    }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #FFFBF5;
+      font-family: sans-serif;
+    }
+
+    .hero-image-box {
+      position: relative;
+      width: 100%;
+      max-width: none;
+      height: 440px;
+      margin: 0 auto;
+      border-radius: 26px;
+      border: 3px solid #18181B;
+      box-shadow: 8px 8px 0 #FF5A36;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between; 
+      padding: 28px;
+      box-sizing: border-box;
+    }
+
+    .hero-image-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.4s ease;
+    }
+
+    .hero-image-box:hover img {
+      transform: scale(1.04);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(24,24,27,0.35), rgba(24,24,27,0.75));
+      z-index: 1;
+    }
+
+    .floating-top, .floating-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .floating-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topic-pill {
+      background: #FFFBF5;
+      color: #18181B;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 2px solid #18181B;
+      font-weight: 800;
+      font-size: 13.5px;
+      box-shadow: 3px 3px 0 #18181B;
+      transition: transform 0.15s, background 0.15s;
+    }
+
+    .topic-pill:hover {
+      background: #B8F338;
+      transform: translate(-2px, -2px);
+    }
+
+    .floating-bottom h1 {
+      margin: 0 0 10px;
+      color: #FFFFFF;
+      font-size: clamp(26px, 4.5vw, 40px);
+      text-shadow: 3px 3px 0 #18181B;
+    }
+
+    .floating-bottom h1 span {
+      color: #B8F338;
+    }
+
+    .floating-bottom p {
+      margin: 0;
+      color: #F4F4F5;
+      max-width: 560px;
+      font-size: 15.5px;
+      line-height: 1.5;
+    }
+            </style>
+    </HEAD>
+    <body>
+        <section class="hero-image-box">
+            <img src="0ea0b0403f06bc58e517.jpg" alt="Đời sống giới trẻ">
+            <div class="hero-overlay"></div>
+            <div class="floating-top">
+                 <h1 style="display:inline-block;padding:12px 26px;background:#FFFBF5;color:#18181B;border:2.5px solid #18181B;border-radius:16px;box-shadow:5px 5px 0 #FF5A36;font-family:sans-serif;font-size:24px;">⚡ <span style="color:#FF5A36;font-weight:900;">GenZ-Vibe</span> — Câu <mark style="background:#B8F338;padding:0 6px;border-radius:4px;">chuyện</mark> thanh xuân ✦</h1>
+    <nav style="position:sticky;top:14px;z-index:100;max-width:680px;margin:14px auto;padding:10px 22px;background:#FFFBF5;border:2.5px solid #18181B;border-radius:999px;box-shadow:5px 5px 0 #18181B;display:flex;justify-content:center;align-items:center;gap:24px;font-family:sans-serif;font-weight:700;font-size:15px;">
+  <a href="Untitled-1.html" style="text-decoration:none;color:#18181B;">⚡ Trang chủ</a>
+  <a href="html\comment.html" style="text-decoration:none;color:#FF5A36;">💬 Comment về trang chủ</a>
+  <a href="html\inf.html" style="text-decoration:none;color:#18181B;">✦ Về chúng tôi</a>
+</nav>
+            </div>
+        </section>
+
+<div class="comment-section">
+  <!-- BÊN TRÁI: KHUNG DANH SÁCH COMMENT -->
+  <div class="comment-card">
+    <div id="newCommentZone" style="width:100%;">
+        <img class="avatar" src="C:\Users\ledin\Downloads\BAl LAM TlN HOC\bb15d04489050a5b5314.jpg" alt="Avatar">
+
+    <div class="comment-body">
+      <div class="user-info">
+        <span class="user-name">Tiên ông cưỡi công nông</span>
+        <span class="user-badge">✦ Thành viên vàng</span>
+        <span class="time-ago">100 năm trước</span>
+      </div>
+      <p class="comment-text">
+        bài viết này làm tôi xúc động quá .tôi sẽ đến thăm Việt Nam vào tuần tới!
+      </p>
+      <button class="like-btn" onclick="toggleLike(this)">
+        <span class="heart-icon">🤍</span>
+        <span class="like-count">9999</span>
+      </button>
+      <br>
+      </div>
+            <img class="avatar" src="C:\Users\ledin\Downloads\BAl LAM TlN HOC\download.webp" alt="Avatar">
+
+    <div class="comment-body">
+        <div class="user-info">
+        <span class="user-name">Ronaldo đạp xích lô</span>
+        <span class="user-badge">✦ Thành viên kim cương</span>
+        <span class="time-ago">1s trước</span>
+      </div>
+      <p class="comment-text">
+        hahaha bài viết hay quá, tôi sẽ nhập tịch đội tuyển quốc gia Việt Nam để tham gia giải đấu World Cup 2036!😄😄
+      </p>
+      <button class="like-btn" onclick="toggleLike(this)">
+        <span class="heart-icon">🤍</span>
+        <span class="like-count">2065</span>
+      </button>
+      </div>
+      
+      <div style="margin-top:14px;padding:12px 14px;background:#FFFBF5;border-left:4px solid #FF5A36;border-radius:0 14px 14px 0;display:flex;gap:10px;align-items:flex-start;">
+  
+  <img src="C:\Users\ledin\Downloads\BAl LAM TlN HOC\OIP.webp" alt="Admin" style="width:34px;height:34px;border-radius:50%;border:2px solid #18181B;background:#FF5A36;flex-shrink:0;">
+  
+  <div class="comment-body">
+        <div class="user-info">
+        <span class="user-name">Mbappe phi dép lê</span>
+        <span class="user-badge">✦ Thành viên bạc</span>
+        <span class="time-ago">0.5s trước</span>
+      </div>
+      <p class="comment-text">
+        cậu đã truyền cảm hứng cho tôi, cảm ơn và tôi cũng sẽ nhâp tịch đội tuyển quốc gia Việt Nam để tham gia giải đấu World Cup 2036🔥🔥🔥
+      </p>
+      <button class="like-btn" onclick="toggleLike(this)">
+        <span class="heart-icon">🤍</span>
+        <span class="like-count">182</span>
+      </button>
+
+    </div>
+  </div>
+    </div>
+  </div>
+
+  
+  <div class="write-comment-card">
+    <h3>💬 Viết bình luận mới</h3>
+    <input type="text" id="authorInput" class="comment-input" placeholder="Nhập biệt danh của bạn...">
+    <textarea id="contentInput" class="comment-textarea" placeholder="Chia sẻ cảm nghĩ về thanh xuân cùng GenZ-Vibe..."></textarea>
+    <button type="button" class="submit-comment-btn" onclick="addComment()">⚡ Đăng bình luận</button>
+  </div>
+</div>
+
+  <script>
+    function toggleLike(btn) {
+      const icon = btn.querySelector('.heart-icon');
+      const countEl = btn.querySelector('.like-count');
+      let count = parseInt(countEl.textContent);
+
+      btn.classList.toggle('liked');
+      if (btn.classList.contains('liked')) {
+        icon.textContent = '❤️';
+        countEl.textContent = count + 1;
+      } else {
+        icon.textContent = '🤍';
+        countEl.textContent = count - 1;
+      }
+    }
+
+    function addComment() {
+      const nameInput = document.getElementById('authorInput');
+      const textInput = document.getElementById('contentInput');
+      const zone = document.getElementById('newCommentZone');
+
+      const name = nameInput.value.trim() || 'Thành viên ẩn danh';
+      const text = textInput.value.trim();
+
+      if (!text) {
+        alert('Bạn chưa nhập nội dung bình luận!');
+        textInput.focus();
+        return;
+      }
+
+      const item = document.createElement('div');
+      item.style.marginTop = '16px';
+      item.style.paddingTop = '14px';
+      item.style.borderTop = '2px dashed #E4E4E7';
+      item.style.display = 'flex';
+      item.style.gap = '12px';
+      item.style.alignItems = 'flex-start';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'avatar';
+      avatar.style.display = 'flex';
+      avatar.style.alignItems = 'center';
+      avatar.style.justifyContent = 'center';
+      avatar.style.fontWeight = '900';
+      avatar.style.fontSize = '18px';
+      avatar.textContent = name.charAt(0).toUpperCase();
+
+      const body = document.createElement('div');
+      body.className = 'comment-body';
+
+      const info = document.createElement('div');
+      info.className = 'user-info';
+
+      const userName = document.createElement('span');
+      userName.className = 'user-name';
+      userName.textContent = name;
+
+      const badge = document.createElement('span');
+      badge.className = 'user-badge';
+      badge.textContent = '✦ Thành viên mới';
+
+      const time = document.createElement('span');
+      time.className = 'time-ago';
+      time.textContent = 'Vừa xong';
+
+      const p = document.createElement('p');
+      p.className = 'comment-text';
+      p.textContent = text;
+
+      const likeBtn = document.createElement('button');
+      likeBtn.className = 'like-btn';
+      likeBtn.onclick = function() { toggleLike(this); };
+      likeBtn.innerHTML = '<span class="heart-icon">🤍</span> <span class="like-count">0</span>';
+
+      info.append(userName, badge, time);
+      body.append(info, p, likeBtn);
+      item.append(avatar, body);
+      zone.appendChild(item);
+
+      textInput.value = '';
+    }
+  </script>
+  <h6>disigner: Liem Le</h6>
+    </body>
+</HTML>
